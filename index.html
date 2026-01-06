@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Daily Reader: Weasley's News</title>
+    <style>
+        * { box-sizing: border-box; }
+        
+        body {
+            background-color: #120a00; 
+            background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+            color: #2b1d12;
+        }
+
+        .newspaper-container {
+            background-color: #decba4; 
+            width: 1000px;
+            padding: 30px;
+            border: 8px double #6b0000; 
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.7);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background-image: url('https://www.transparenttextures.com/patterns/p6.png');
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid #6b0000;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            font-family: 'Times New Roman', serif;
+            color: #b54a00; 
+            text-shadow: 2px 2px #2b1d12;
+        }
+
+        .embedded-ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            border-bottom: 2px solid #6b0000;
+            padding: 6px 0;
+            margin-bottom: 20px;
+        }
+
+        .ticker {
+            display: inline-block;
+            white-space: nowrap;
+            font-weight: bold;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: #6b0000;
+            animation: ticker-move 35s linear infinite;
+        }
+
+        @keyframes ticker-move {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+            gap: 25px;
+            flex-grow: 1;
+        }
+
+        .magic-photo-frame {
+            width: 100%;
+            height: 320px; 
+            border: 5px solid #2b1d12;
+            overflow: hidden;
+            position: relative;
+            background: #1a0f00;
+            filter: sepia(1) saturate(1.6) hue-rotate(-25deg) contrast(1.1);
+        }
+
+        .photo-sequence {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            position: absolute;
+            animation: fade-sequence 15s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        /* 修复后的三张精准匹配图片 */
+        @keyframes fade-sequence {
+            0%, 25% { opacity: 1; background-image: url('https://images.unsplash.com/photo-1547756536-cde3673fa2e5?w=1200'); } /* 城堡 */
+            /* 修正后的第二张：古典图书馆书架 */
+            33%, 58% { opacity: 1; background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200'); } 
+            66%, 91% { opacity: 1; background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200'); } /* 大礼堂 */
+            100% { opacity: 1; background-image: url('https://images.unsplash.com/photo-1547756536-cde3673fa2e5?w=1200'); }
+        }
+
+        .radio-box {
+            background: #6b0000;
+            color: #decba4;
+            padding: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        .radio-box a { color: #ffbc00; text-decoration: none; font-weight: bold; font-size: 0.8rem; }
+
+        .snack-box {
+            border: 2px dashed #b54a00;
+            padding: 12px;
+            margin-top: 15px;
+            background: rgba(181, 74, 0, 0.08);
+        }
+
+        .headline {
+            font-family: 'Times New Roman', serif;
+            font-weight: bold;
+            font-size: 1.6rem;
+            color: #6b0000;
+            border-bottom: 2px solid #b54a00;
+            margin-bottom: 12px;
+        }
+
+        textarea, input, select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid #6b0000;
+            padding: 10px;
+            margin-bottom: 12px;
+            font-family: inherit;
+            color: #2b1d12;
+        }
+
+        .wild-scoreboard {
+            background: repeating-linear-gradient(45deg, #b54a00, #b54a00 10px, #d4a017 10px, #d4a017 20px);
+            padding: 18px;
+            border: 4px solid #6b0000;
+            transform: rotate(1.5deg);
+            box-shadow: 6px 6px 0px #2b1d12;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        #points {
+            font-size: 3.8rem;
+            color: #6b0000;
+            text-shadow: 2px 2px 0px #decba4;
+            font-weight: 900;
+            animation: score-pulse 1.8s infinite ease-in-out;
+        }
+
+        @keyframes score-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .column-right {
+            display: flex;
+            flex-direction: column;
+            border-left: 2px solid #6b0000;
+            padding-left: 20px;
+            min-height: 100%;
+        }
+
+        #mischiefBtn {
+            background: #2b1d12;
+            color: #decba4;
+            border: 2px solid #6b0000;
+            padding: 8px 18px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: auto; 
+            align-self: flex-end; 
+            border-radius: 25px;
+            transition: 0.3s ease;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+        }
+
+        #mischiefBtn:hover {
+            background: #6b0000;
+            transform: scale(1.1) rotate(3deg);
+            color: #fff;
+        }
+
+        .vocab-item { border-bottom: 1px dotted #6b0000; padding: 6px 0; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="newspaper-container">
+    <header>
+        <h1>Weasleys’ Wizard Wheezes</h1>
+        <div style="font-weight: bold; font-size: 0.85rem; display: flex; justify-content: space-between; padding: 6px 20px;">
+            <span>"Why Worry About You-Know-Who?"</span>
+            <span id="date"></span>
+            <span>93 Diagon Alley</span>
+        </div>
+    </header>
+
+    <div class="embedded-ticker-wrap">
+        <div class="ticker">
+            +++ 10% Off Nosebleed Nougat! +++ Give her hell from us, Peeves! +++ Gred and Forge rule the corridors +++ Don't tell Mum we're here +++ Saint-like? No, I'm holey! +++ Ministry of Magic warns: Reading can be more addictive than Butterbeer +++ 
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="column">
+            <div class="headline">READER EXCEEDS EXPECTATIONS (E)</div>
+            
+            <div class="magic-photo-frame">
+                <div class="photo-sequence"></div>
+            </div>
+            
+            <p><em>"Anything is possible if you've got enough nerve,"</em> says a local owl. Our favorite reader is currently storming through the original English scripts. Percy is reportedly taking notes.</p>
+
+            <div class="snack-box">
+                <label><b>Current Progress:</b></label>
+                <select id="bookSelect" onchange="saveData()">
+                    <option>Philosopher's Stone</option>
+                    <option>Chamber of Secrets</option>
+                    <option>Prisoner of Azkaban</option>
+                    <option>Goblet of Fire</option>
+                    <option>Order of the Phoenix</option>
+                    <option>Half-Blood Prince</option>
+                    <option>Deathly Hallows</option>
+                </select>
+                <input type="text" id="chapterInput" placeholder="Chapter / Page..." oninput="saveData()">
+            </div>
+
+            <div class="headline" style="margin-top:20px;">READING PARCHMENT</div>
+            <textarea id="notesArea" rows="11" placeholder="Type your favorite British English phrases here..." oninput="saveData()"></textarea>
+        </div>
+
+        <div class="column column-right">
+            <div class="radio-box">
+                📻 <strong>Wizarding Wireless</strong><br>
+                <a href="https://music.youtube.com/search?q=harry+potter+ambient+reading" target="_blank">Play Ambient Sounds 🔊</a>
+            </div>
+
+            <div class="headline">VOCABULARY QUILL</div>
+            <div id="vocabContainer" style="max-height: 220px; overflow-y: auto; margin-bottom: 12px;"></div>
+            <input type="text" id="newWord" placeholder="New word...">
+            <input type="text" id="newDef" placeholder="Meaning...">
+            <button onclick="addWord()" style="width:100%; background:#6b0000; color:#ffbc00; border:none; padding:10px; cursor:pointer; font-weight:bold; text-transform:uppercase;">Capture Word</button>
+
+            <div class="wild-scoreboard">
+                <div style="font-size: 0.75rem; font-weight:bold;">✨ GALLEON-O-METER ✨</div>
+                <div id="points">0</div>
+                <button onclick="addPoint()" style="background:#6b0000; color:#ffbc00; border:none; padding: 6px 12px; cursor:pointer; font-weight:bold; font-size:0.75rem;">KA-BLAM! +10</button>
+            </div>
+
+            <button id="mischiefBtn" onclick="manageMischief()">Mischief Managed!</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('date').innerText = new Date().toDateString();
+
+    function manageMischief() {
+        if(confirm("Are you sure you want to 'Manage Mischief'?")) {
+            localStorage.clear();
+            location.reload();
+        }
+    }
+
+    function saveData() {
+        localStorage.setItem('hp_final_book', document.getElementById('bookSelect').value);
+        localStorage.setItem('hp_final_chap', document.getElementById('chapterInput').value);
+        localStorage.setItem('hp_final_notes', document.getElementById('notesArea').value);
+    }
+
+    function addPoint() {
+        let pts = parseInt(localStorage.getItem('hp_final_pts') || 0) + 10;
+        localStorage.setItem('hp_final_pts', pts);
+        document.getElementById('points').innerText = pts;
+    }
+
+    function addWord() {
+        const w = document.getElementById('newWord').value;
+        const d = document.getElementById('newDef').value;
+        if(w && d) {
+            let list = JSON.parse(localStorage.getItem('hp_final_vocab') || '[]');
+            list.push({w, d});
+            localStorage.setItem('hp_final_vocab', JSON.stringify(list));
+            renderVocab();
+            document.getElementById('newWord').value = '';
+            document.getElementById('newDef').value = '';
+        }
+    }
+
+    function renderVocab() {
+        const list = JSON.parse(localStorage.getItem('hp_final_vocab') || '[]');
+        document.getElementById('vocabContainer').innerHTML = list.map(i => `
+            <div class="vocab-item"><strong>${i.w}</strong>: ${i.d}</div>
+        `).join('');
+    }
+
+    window.onload = function() {
+        document.getElementById('bookSelect').value = localStorage.getItem('hp_final_book') || "Philosopher's Stone";
+        document.getElementById('chapterInput').value = localStorage.getItem('hp_final_chap') || "";
+        document.getElementById('notesArea').value = localStorage.getItem('hp_final_notes') || "";
+        document.getElementById('points').innerText = localStorage.getItem('hp_final_pts') || 0;
+        renderVocab();
+    };
+</script>
+
+</body>
+</html>
